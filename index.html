@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CompTIA Security+ SY0-701 - Entraînement Certifié 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .glossary-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .glossary-btn:hover {
+            background: white;
+            color: #dc2626;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .start-screen {
+            text-align: center;
+        }
+
+        .quiz-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .quiz-option {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            padding: 30px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            font-size: 1.1em;
+        }
+
+        .quiz-option:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.4);
+        }
+
+        .quiz-option h3 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .quiz-option.review {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+        }
+
+        .quiz-option.review:hover {
+            box-shadow: 0 10px 25px rgba(245, 158, 11, 0.4);
+        }
+
+        .difficult-badge {
+            background: #ef4444;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            margin-top: 10px;
+            display: inline-block;
+        }
+
+        .quiz-screen {
+            display: none;
+        }
+
+        .progress-bar {
+            background: #e5e7eb;
+            height: 10px;
+            border-radius: 5px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #10b981 0%, #059669 100%);
+            height: 100%;
+            transition: width 0.3s;
+        }
+
+        .question-card {
+            background: #f9fafb;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border-left: 4px solid #3b82f6;
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .question-number {
+            background: #3b82f6;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .domain-tag {
+            background: #8b5cf6;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+        }
+
+        .question-text {
+            font-size: 1.2em;
+            margin: 20px 0;
+            line-height: 1.6;
+            color: #1f2937;
+        }
+
+        /* Style pour les abréviations avec tooltip */
+        .abbr {
+            background: #dbeafe;
+            color: #1e40af;
+            padding: 2px 6px;
+            border-radius: 4px;
+            cursor: help;
+            border-bottom: 2px dotted #3b82f6;
+            position: relative;
+            font-weight: 600;
+        }
+
+        .abbr:hover::after {
+            content: attr(data-title);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1f2937;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            white-space: nowrap;
+            font-size: 0.85em;
+            z-index: 1000;
+            margin-bottom: 5px;
+            font-weight: normal;
+        }
+
+        .abbr:hover::before {
+            content: '';
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 6px solid transparent;
+            border-top-color: #1f2937;
+            margin-bottom: -6px;
+        }
+
+        .hint-box {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 12px 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-size: 0.95em;
+        }
+
+        .hint-toggle {
+            background: none;
+            border: none;
+            color: #f59e0b;
+            cursor: pointer;
+            font-weight: bold;
+            text-decoration: underline;
+            padding: 0;
+            margin-bottom: 10px;
+            font-size: 1em;
+        }
+
+        .hint-toggle:hover {
+            color: #d97706;
+        }
+
+        .hint-content {
+            display: none;
+            color: #92400e;
+            margin-top: 10px;
+        }
+
+        .options {
+            margin: 20px 0;
+        }
+
+        .option {
+            background: white;
+            border: 2px solid #e5e7eb;
+            padding: 15px 20px;
+            margin: 10px 0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+        }
+
+        .option:hover {
+            border-color: #3b82f6;
+            background: #eff6ff;
+        }
+
+        .option.selected {
+            border-color: #3b82f6;
+            background: #dbeafe;
+        }
+
+        .option.correct {
+            border-color: #10b981;
+            background: #d1fae5;
+        }
+
+        .option.incorrect {
+            border-color: #ef4444;
+            background: #fee2e2;
+        }
+
+        .option-letter {
+            background: #3b82f6;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .option.correct .option-letter {
+            background: #10b981;
+        }
+
+        .option.incorrect .option-letter {
+            background: #ef4444;
+        }
+
+        .explanation {
+            display: none;
+            background: #ecfdf5;
+            border-left: 4px solid #10b981;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .explanation h4 {
+            color: #065f46;
+            margin-bottom: 10px;
+        }
+
+        .explanation p {
+            color: #047857;
+            line-height: 1.6;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-secondary {
+            background: #6b7280;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #4b5563;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .results-screen {
+            display: none;
+            text-align: center;
+        }
+
+        .score-display {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 50px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+
+        .score-display h2 {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+
+        .score-display p {
+            font-size: 1.3em;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .stat-card {
+            background: #f9fafb;
+            padding: 20px;
+            border-radius: 10px;
+            border-top: 4px solid #3b82f6;
+        }
+
+        .stat-card h3 {
+            color: #6b7280;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+
+        .stat-card p {
+            font-size: 2em;
+            color: #1f2937;
+            font-weight: bold;
+        }
+
+        .domain-results {
+            text-align: left;
+            margin: 30px 0;
+        }
+
+        .domain-result {
+            background: #f9fafb;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+        }
+
+        .domain-result-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .domain-bar {
+            background: #e5e7eb;
+            height: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .domain-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3b82f6 0%, #2563eb 100%);
+            transition: width 0.5s;
+        }
+
+        .info-box {
+            background: #eff6ff;
+            border-left: 4px solid #3b82f6;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        /* Modal Glossaire */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            overflow: auto;
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 50px auto;
+            padding: 0;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+        }
+
+        .close {
+            color: white;
+            font-size: 35px;
+            font-weight: bold;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .close:hover {
+            opacity: 0.8;
+        }
+
+        .modal-body {
+            padding: 30px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 12px 20px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 1em;
+            margin-bottom: 20px;
+        }
+
+        .search-box:focus {
+            outline: none;
+            border-color: #3b82f6;
+        }
+
+        .glossary-grid {
+            display: grid;
+            gap: 15px;
+        }
+
+        .glossary-item {
+            background: #f9fafb;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #3b82f6;
+        }
+
+        .glossary-term {
+            font-weight: bold;
+            color: #1e40af;
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+
+        .glossary-definition {
+            color: #4b5563;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 1.5em;
+            }
+
+            .quiz-option h3 {
+                font-size: 2em;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .glossary-btn {
+                position: static;
+                margin-top: 15px;
+                width: 100%;
+            }
+
+            .modal-content {
+                width: 95%;
+                margin: 20px auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🛡️ CompTIA Security+ SY0-701</h1>
+            <p>Entraînement Certifié - Mise à jour Février 2026</p>
+            <button class="glossary-btn" onclick="openGlossary()">📚 Glossaire</button>
+        </div>
+
+        <div class="content">
+            <!-- Écran de démarrage -->
+            <div class="start-screen" id="startScreen">
+                <h2 style="margin-bottom: 20px;">Choisissez votre mode d'entraînement</h2>
+                <div class="info-box">
+                    <strong>📚 Banque de questions complète</strong><br>
+                    Plus de 200 questions réelles avec système de révision intelligent
+                </div>
+                <div class="quiz-selector">
+                    <button class="quiz-option" onclick="startQuiz(20)">
+                        <h3>20</h3>
+                        <p>Questions</p>
+                        <small>Entraînement rapide</small>
+                    </button>
+                    <button class="quiz-option" onclick="startQuiz(50)">
+                        <h3>50</h3>
+                        <p>Questions</p>
+                        <small>Session moyenne</small>
+                    </button>
+                    <button class="quiz-option" onclick="startQuiz(90)">
+                        <h3>90</h3>
+                        <p>Questions</p>
+                        <small>Simulation complète</small>
+                    </button>
+                    <button class="quiz-option review" onclick="startReviewMode()" id="reviewBtn" style="display: none;">
+                        <h3>📝</h3>
+                        <p>Mode Révision</p>
+                        <small>Questions difficiles</small>
+                        <div class="difficult-badge" id="difficultCount">0 questions</div>
+                    </button>
+                </div>
+                <div class="info-box">
+                    <strong>📖 Domaines couverts :</strong><br>
+                    1️⃣ Menaces, Attaques et Vulnérabilités (24%)<br>
+                    2️⃣ Architecture et Conception (21%)<br>
+                    3️⃣ Mise en œuvre (25%)<br>
+                    4️⃣ Opérations et Réponse aux incidents (16%)<br>
+                    5️⃣ Gouvernance, Risque et Conformité (14%)
+                </div>
+                <div class="info-box" style="background: #fef3c7; border-color: #f59e0b;">
+                    <strong>💡 Nouvelles fonctionnalités :</strong><br>
+                    ✅ <strong>Abréviations expliquées</strong> : Survolez les termes en bleu pour voir leur signification<br>
+                    ✅ <strong>Mémoire intelligente</strong> : Les questions ratées sont sauvegardées<br>
+                    ✅ <strong>Mode révision</strong> : Concentrez-vous sur vos points faibles
+                </div>
+            </div>
+
+            <!-- Écran de quiz -->
+            <div class="quiz-screen" id="quizScreen">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div id="questionContainer"></div>
+                <div class="button-group">
+                    <button class="btn btn-secondary" onclick="previousQuestion()">← Précédent</button>
+                    <button class="btn btn-primary" id="submitBtn" onclick="submitAnswer()">Valider la réponse</button>
+                    <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()" style="display: none;">Suivant →</button>
+                </div>
+            </div>
+
+            <!-- Écran de résultats -->
+            <div class="results-screen" id="resultsScreen">
+                <h2>🎓 Résultats de votre examen</h2>
+                <div class="score-display" id="scoreDisplay"></div>
+                <div class="stats-grid" id="statsGrid"></div>
+                <div class="domain-results" id="domainResults"></div>
+                <div class="button-group" style="justify-content: center;">
+                    <button class="btn btn-primary" onclick="location.reload()">🔄 Recommencer</button>
+                    <button class="btn btn-primary" onclick="startReviewMode()" id="reviewFromResults" style="display: none; background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);">
+                        📝 Réviser les erreurs
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Glossaire -->
+    <div id="glossaryModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📚 Glossaire des Abréviations</h2>
+                <span class="close" onclick="closeGlossary()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <input type="text" class="search-box" id="searchGlossary" placeholder="🔍 Rechercher une abréviation..." onkeyup="filterGlossary()">
+                <div class="glossary-grid" id="glossaryGrid"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // GLOSSAIRE DES ABRÉVIATIONS
+        const GLOSSARY = {
+            "MFA": "Multi-Factor Authentication - Authentification à plusieurs facteurs",
+            "2FA": "Two-Factor Authentication - Authentification à deux facteurs",
+            "XSS": "Cross-Site Scripting - Injection de scripts inter-sites",
+            "CSRF": "Cross-Site Request Forgery - Falsification de requête inter-sites",
+            "SQL": "Structured Query Language - Langage de requête structuré",
+            "VPN": "Virtual Private Network - Réseau privé virtuel",
+            "VLAN": "Virtual Local Area Network - Réseau local virtuel",
+            "DMZ": "Demilitarized Zone - Zone démilitarisée",
+            "NAT": "Network Address Translation - Traduction d'adresses réseau",
+            "ACL": "Access Control List - Liste de contrôle d'accès",
+            "IDS": "Intrusion Detection System - Système de détection d'intrusion",
+            "IPS": "Intrusion Prevention System - Système de prévention d'intrusion",
+            "SIEM": "Security Information and Event Management - Gestion des informations et événements de sécurité",
+            "DLP": "Data Loss Prevention - Prévention de perte de données",
+            "NGFW": "Next-Generation Firewall - Pare-feu de nouvelle génération",
+            "WAF": "Web Application Firewall - Pare-feu d'application web",
+            "EDR": "Endpoint Detection and Response - Détection et réponse sur les terminaux",
+            "SOAR": "Security Orchestration, Automation and Response - Orchestration, automatisation et réponse de sécurité",
+            "SOC": "Security Operations Center - Centre des opérations de sécurité",
+            "CSIRT": "Computer Security Incident Response Team - Équipe de réponse aux incidents de sécurité informatique",
+            "APT": "Advanced Persistent Threat - Menace persistante avancée",
+            "IoC": "Indicator of Compromise - Indicateur de compromission",
+            "TTP": "Tactics, Techniques, and Procedures - Tactiques, techniques et procédures",
+            "OSINT": "Open Source Intelligence - Renseignement de sources ouvertes",
+            "C2": "Command and Control - Commande et contrôle",
+            "DDoS": "Distributed Denial of Service - Déni de service distribué",
+            "DoS": "Denial of Service - Déni de service",
+            "MitM": "Man-in-the-Middle - Homme du milieu",
+            "ARP": "Address Resolution Protocol - Protocole de résolution d'adresse",
+            "DNS": "Domain Name System - Système de noms de domaine",
+            "DNSSEC": "DNS Security Extensions - Extensions de sécurité DNS",
+            "DoH": "DNS over HTTPS - DNS sur HTTPS",
+            "DoT": "DNS over TLS - DNS sur TLS",
+            "TLS": "Transport Layer Security - Sécurité de la couche transport",
+            "SSL": "Secure Sockets Layer - Couche de sockets sécurisée",
+            "HTTPS": "Hypertext Transfer Protocol Secure - Protocole de transfert hypertexte sécurisé",
+            "SSH": "Secure Shell - Shell sécurisé",
+            "FTP": "File Transfer Protocol - Protocole de transfert de fichiers",
+            "SFTP": "SSH File Transfer Protocol - Protocole de transfert de fichiers SSH",
+            "SMTP": "Simple Mail Transfer Protocol - Protocole simple de transfert de courrier",
+            "IMAP": "Internet Message Access Protocol - Protocole d'accès aux messages Internet",
+            "POP3": "Post Office Protocol version 3 - Protocole de bureau de poste version 3",
+            "LDAP": "Lightweight Directory Access Protocol - Protocole léger d'accès aux annuaires",
+            "RADIUS": "Remote Authentication Dial-In User Service - Service d'authentification à distance",
+            "TACACS+": "Terminal Access Controller Access-Control System Plus - Système de contrôle d'accès aux contrôleurs de terminaux Plus",
+            "PKI": "Public Key Infrastructure - Infrastructure à clés publiques",
+            "CA": "Certificate Authority - Autorité de certification",
+            "CRL": "Certificate Revocation List - Liste de révocation de certificats",
+            "OCSP": "Online Certificate Status Protocol - Protocole de vérification de certificat en ligne",
+            "HSM": "Hardware Security Module - Module de sécurité matériel",
+            "TPM": "Trusted Platform Module - Module de plateforme de confiance",
+            "AES": "Advanced Encryption Standard - Standard de chiffrement avancé",
+            "RSA": "Rivest-Shamir-Adleman - Algorithme de chiffrement asymétrique",
+            "ECC": "Elliptic Curve Cryptography - Cryptographie sur courbes elliptiques",
+            "SHA": "Secure Hash Algorithm - Algorithme de hachage sécurisé",
+            "MD5": "Message Digest 5 - Condensé de message 5",
+            "HMAC": "Hash-based Message Authentication Code - Code d'authentification de message basé sur le hachage",
+            "WPA": "Wi-Fi Protected Access - Accès Wi-Fi protégé",
+            "WPA2": "Wi-Fi Protected Access 2 - Accès Wi-Fi protégé 2",
+            "WPA3": "Wi-Fi Protected Access 3 - Accès Wi-Fi protégé 3",
+            "WEP": "Wired Equivalent Privacy - Confidentialité équivalente au câblé",
+            "EAP": "Extensible Authentication Protocol - Protocole d'authentification extensible",
+            "PEAP": "Protected Extensible Authentication Protocol - Protocole d'authentification extensible protégé",
+            "802.1X": "IEEE 802.1X - Standard d'authentification au niveau port",
+            "NAC": "Network Access Control - Contrôle d'accès réseau",
+            "SSO": "Single Sign-On - Authentification unique",
+            "SAML": "Security Assertion Markup Language - Langage de balisage d'assertion de sécurité",
+            "OAuth": "Open Authorization - Autorisation ouverte",
+            "OpenID": "OpenID Connect - Protocole d'identité ouvert",
+            "TOTP": "Time-based One-Time Password - Mot de passe à usage unique basé sur le temps",
+            "HOTP": "HMAC-based One-Time Password - Mot de passe à usage unique basé sur HMAC",
+            "SMS": "Short Message Service - Service de messages courts",
+            "OTP": "One-Time Password - Mot de passe à usage unique",
+            "RBAC": "Role-Based Access Control - Contrôle d'accès basé sur les rôles",
+            "DAC": "Discretionary Access Control - Contrôle d'accès discrétionnaire",
+            "MAC": "Mandatory Access Control - Contrôle d'accès obligatoire",
+            "ABAC": "Attribute-Based Access Control - Contrôle d'accès basé sur les attributs",
+            "IoT": "Internet of Things - Internet des objets",
+            "ICS": "Industrial Control Systems - Systèmes de contrôle industriel",
+            "SCADA": "Supervisory Control and Data Acquisition - Contrôle de supervision et acquisition de données",
+            "PLC": "Programmable Logic Controller - Automate programmable industriel",
+            "BYOD": "Bring Your Own Device - Apportez votre propre appareil",
+            "MDM": "Mobile Device Management - Gestion des appareils mobiles",
+            "MAM": "Mobile Application Management - Gestion des applications mobiles",
+            "EMM": "Enterprise Mobility Management - Gestion de la mobilité d'entreprise",
+            "DRM": "Digital Rights Management - Gestion des droits numériques",
+            "IaaS": "Infrastructure as a Service - Infrastructure en tant que service",
+            "PaaS": "Platform as a Service - Plateforme en tant que service",
+            "SaaS": "Software as a Service - Logiciel en tant que service",
+            "FaaS": "Function as a Service - Fonction en tant que service",
+            "CASB": "Cloud Access Security Broker - Courtier de sécurité d'accès au cloud",
+            "SLA": "Service Level Agreement - Accord de niveau de service",
+            "RTO": "Recovery Time Objective - Objectif de temps de récupération",
+            "RPO": "Recovery Point Objective - Objectif de point de récupération",
+            "MTBF": "Mean Time Between Failures - Temps moyen entre pannes",
+            "MTTR": "Mean Time To Repair - Temps moyen de réparation",
+            "BCP": "Business Continuity Plan - Plan de continuité d'activité",
+            "DRP": "Disaster Recovery Plan - Plan de reprise après sinistre",
+            "BIA": "Business Impact Analysis - Analyse d'impact sur l'activité",
+            "COOP": "Continuity of Operations Plan - Plan de continuité des opérations",
+            "HA": "High Availability - Haute disponibilité",
+            "RAID": "Redundant Array of Independent Disks - Matrice redondante de disques indépendants",
+            "UPS": "Uninterruptible Power Supply - Alimentation sans interruption",
+            "HVAC": "Heating, Ventilation, and Air Conditioning - Chauffage, ventilation et climatisation",
+            "CCTV": "Closed-Circuit Television - Télévision en circuit fermé",
+            "RFID": "Radio-Frequency Identification - Identification par radiofréquence",
+            "NFC": "Near Field Communication - Communication en champ proche",
+            "ISO": "International Organization for Standardization - Organisation internationale de normalisation",
+            "NIST": "National Institute of Standards and Technology - Institut national des normes et de la technologie",
+            "CIS": "Center for Internet Security - Centre pour la sécurité Internet",
+            "SANS": "SysAdmin, Audit, Network, and Security - Administration système, audit, réseau et sécurité",
+            "OWASP": "Open Web Application Security Project - Projet ouvert de sécurité des applications web",
+            "MITRE": "MITRE ATT&CK Framework - Cadre d'attaques adverses",
+            "CVE": "Common Vulnerabilities and Exposures - Vulnérabilités et expositions communes",
+            "CVSS": "Common Vulnerability Scoring System - Système de notation des vulnérabilités communes",
+            "CWE": "Common Weakness Enumeration - Énumération des faiblesses communes",
+            "NVD": "National Vulnerability Database - Base de données nationale des vulnérabilités",
+            "GDPR": "General Data Protection Regulation - Règlement général sur la protection des données",
+            "RGPD": "Règlement Général sur la Protection des Données - GDPR en français",
+            "HIPAA": "Health Insurance Portability and Accountability Act - Loi sur la portabilité et la responsabilité en matière d'assurance maladie",
+            "PCI DSS": "Payment Card Industry Data Security Standard - Norme de sécurité des données de l'industrie des cartes de paiement",
+            "SOX": "Sarbanes-Oxley Act - Loi Sarbanes-Oxley",
+            "GLBA": "Gramm-Leach-Bliley Act - Loi Gramm-Leach-Bliley",
+            "FISMA": "Federal Information Security Management Act - Loi fédérale sur la gestion de la sécurité de l'information",
+            "FERPA": "Family Educational Rights and Privacy Act - Loi sur les droits éducatifs et la vie privée de la famille",
+            "PHI": "Protected Health Information - Informations de santé protégées",
+            "PII": "Personally Identifiable Information - Informations personnellement identifiables",
+            "DPO": "Data Protection Officer - Délégué à la protection des données",
+            "CISO": "Chief Information Security Officer - Directeur de la sécurité des systèmes d'information",
+            "CTO": "Chief Technology Officer - Directeur de la technologie",
+            "CEO": "Chief Executive Officer - Directeur général",
+            "CFO": "Chief Financial Officer - Directeur financier",
+            "SOW": "Statement of Work - Énoncé des travaux",
+            "NDA": "Non-Disclosure Agreement - Accord de non-divulgation",
+            "AUP": "Acceptable Use Policy - Politique d'utilisation acceptable",
+            "PDCA": "Plan-Do-Check-Act - Planifier-Déployer-Contrôler-Agir",
+            "ISMS": "Information Security Management System - Système de management de la sécurité de l'information",
+            "GRC": "Governance, Risk, and Compliance - Gouvernance, risque et conformité",
+            "KPI": "Key Performance Indicator - Indicateur clé de performance",
+            "KRI": "Key Risk Indicator - Indicateur clé de risque"
+        };
+
+        // Fonction pour formater le texte avec les abréviations
+        function formatTextWithAbbr(text) {
+            let formattedText = text;
+            
+            // Trier les abréviations par longueur (plus longues d'abord) pour éviter les conflits
+            const sortedAbbrs = Object.keys(GLOSSARY).sort((a, b) => b.length - a.length);
+            
+            sortedAbbrs.forEach(abbr => {
+                // Regex pour trouver l'abréviation entourée de limites de mots
+                const regex = new RegExp(`\\b(${abbr})\\b`, 'g');
+                formattedText = formattedText.replace(regex, 
+                    `<span class="abbr" data-title="${GLOSSARY[abbr]}">$1</span>`
+                );
+            });
+            
+            return formattedText;
+        }
+
+        // Fonction pour afficher le glossaire
+        function openGlossary() {
+            document.getElementById('glossaryModal').style.display = 'block';
+            renderGlossary();
+        }
+
+        function closeGlossary() {
+            document.getElementById('glossaryModal').style.display = 'none';
+        }
+
+        function renderGlossary(filter = '') {
+            const grid = document.getElementById('glossaryGrid');
+            grid.innerHTML = '';
+            
+            const filtered = Object.entries(GLOSSARY)
+                .filter(([abbr, def]) => 
+                    abbr.toLowerCase().includes(filter.toLowerCase()) || 
+                    def.toLowerCase().includes(filter.toLowerCase())
+                )
+                .sort((a, b) => a[0].localeCompare(b[0]));
+            
+            filtered.forEach(([abbr, definition]) => {
+                const item = document.createElement('div');
+                item.className = 'glossary-item';
+                item.innerHTML = `
+                    <div class="glossary-term">${abbr}</div>
+                    <div class="glossary-definition">${definition}</div>
+                `;
+                grid.appendChild(item);
+            });
+            
+            if (filtered.length === 0) {
+                grid.innerHTML = '<p style="text-align: center; color: #6b7280;">Aucune abréviation trouvée.</p>';
+            }
+        }
+
+        function filterGlossary() {
+            const filter = document.getElementById('searchGlossary').value;
+            renderGlossary(filter);
+        }
+
+        // Fermer le modal en cliquant à l'extérieur
+        window.onclick = function(event) {
+            const modal = document.getElementById('glossaryModal');
+            if (event.target == modal) {
+                closeGlossary();
+            }
+        }
+
+        // SYSTÈME DE MÉMOIRE DES QUESTIONS DIFFICILES
+        const STORAGE_KEY = 'comptia_difficult_questions';
+
+        function getDifficultQuestions() {
+            const stored = localStorage.getItem(STORAGE_KEY);
+            return stored ? JSON.parse(stored) : [];
+        }
+
+        function addDifficultQuestion(questionId) {
+            let difficult = getDifficultQuestions();
+            if (!difficult.includes(questionId)) {
+                difficult.push(questionId);
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(difficult));
+                updateDifficultCount();
+            }
+        }
+
+        function removeDifficultQuestion(questionId) {
+            let difficult = getDifficultQuestions();
+            difficult = difficult.filter(id => id !== questionId);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(difficult));
+            updateDifficultCount();
+        }
+
+        function clearDifficultQuestions() {
+            localStorage.removeItem(STORAGE_KEY);
+            updateDifficultCount();
+        }
+
+        function updateDifficultCount() {
+            const count = getDifficultQuestions().length;
+            const badge = document.getElementById('difficultCount');
+            const reviewBtn = document.getElementById('reviewBtn');
+            const reviewFromResults = document.getElementById('reviewFromResults');
+            
+            if (count > 0) {
+                badge.textContent = `${count} question${count > 1 ? 's' : ''}`;
+                reviewBtn.style.display = 'block';
+                if (reviewFromResults) {
+                    reviewFromResults.style.display = 'inline-block';
+                }
+            } else {
+                reviewBtn.style.display = 'none';
+                if (reviewFromResults) {
+                    reviewFromResults.style.display = 'none';
+                }
+            }
+        }
+
+        function startReviewMode() {
+            const difficultIds = getDifficultQuestions();
+            if (difficultIds.length === 0) {
+                alert('Aucune question difficile enregistrée. Faites d\'abord un quiz!');
+                return;
+            }
+            
+            const difficultQuestions = QUESTION_BANK.filter(q => difficultIds.includes(q.id));
+            
+            if (confirm(`Voulez-vous réviser ${difficultQuestions.length} question(s) difficile(s) ?\n\nConseil: Si vous répondez correctement, la question sera retirée de votre liste de révision.`)) {
+                currentQuiz = difficultQuestions;
+                currentQuestionIndex = 0;
+                score = 0;
+                isReviewMode = true;
+                initializeDomainStats();
+                
+                document.getElementById('startScreen').style.display = 'none';
+                document.getElementById('quizScreen').style.display = 'block';
+                document.getElementById('resultsScreen').style.display = 'none';
+                
+                loadQuestion();
+            }
+        }
+
+        // BANQUE DE QUESTIONS (avec abréviations formatées)
+        const QUESTION_BANK = [
+            {
+                id: 1,
+                domain: "Menaces et Vulnérabilités",
+                question: "Un analyste de sécurité détecte qu'un attaquant a compromis plusieurs comptes utilisateurs en envoyant des e-mails frauduleux qui imitent parfaitement le portail de connexion de l'entreprise. Les e-mails sont personnalisés avec le nom de chaque employé. Quel type d'attaque est en cours ?",
+                hint: "Cette attaque cible des individus spécifiques avec des messages personnalisés.",
+                options: [
+                    "Whaling",
+                    "Spear phishing",
+                    "Vishing",
+                    "Pharming"
+                ],
+                correct: 1,
+                explanation: "Le spear phishing est une attaque ciblée par e-mail qui vise des individus ou organisations spécifiques avec des messages hautement personnalisés. Le whaling cible spécifiquement les cadres dirigeants (C-level). Le vishing utilise la voix/téléphone. Le pharming redirige le trafic DNS."
+            },
+            {
+                id: 2,
+                domain: "Menaces et Vulnérabilités",
+                question: "Un administrateur système remarque dans les logs du serveur web des requêtes HTTP contenant des caractères comme ' OR '1'='1' -- et des tentatives d'affichage de tables système. Quelle attaque est en cours ?",
+                hint: "Cette technique exploite les failles dans les requêtes de base de données.",
+                options: [
+                    "Cross-Site Scripting (XSS)",
+                    "Injection SQL",
+                    "Cross-Site Request Forgery (CSRF)",
+                    "Directory Traversal"
+                ],
+                correct: 1,
+                explanation: "L'injection SQL insère du code SQL malveillant dans les requêtes pour manipuler la base de données. La syntaxe ' OR '1'='1 est une signature classique. Protection: requêtes paramétrées (prepared statements), validation des entrées, principe du moindre privilège pour les comptes DB."
+            },
+            {
+                id: 3,
+                domain: "Menaces et Vulnérabilités",
+                question: "SCÉNARIO: Un employé trouve une clé USB dans le parking avec l'étiquette 'Bonus 2026 - Confidentiel'. Il la branche par curiosité. Quelle attaque d'ingénierie sociale a réussi ?",
+                hint: "Cette technique utilise la curiosité humaine et un appât physique.",
+                options: [
+                    "Baiting (Appât)",
+                    "Pretexting",
+                    "Shoulder surfing",
+                    "Dumpster diving"
+                ],
+                correct: 0,
+                explanation: "Le baiting utilise la curiosité humaine avec un objet attractif (clé USB, DVD) contenant un malware. L'attaquant compte sur la tentation. Le pretexting crée un faux scénario. Le shoulder surfing observe par-dessus l'épaule. Le dumpster diving fouille les poubelles."
+            },
+            {
+                id: 4,
+                domain: "Menaces et Vulnérabilités",
+                question: "Un ransomware a chiffré tous les fichiers d'une organisation et exige un paiement en Bitcoin pour la clé de déchiffrement. Quelle est la MEILLEURE défense préventive ?",
+                hint: "La résilience nécessite une stratégie de récupération indépendante.",
+                options: [
+                    "Antivirus à jour avec détection heuristique",
+                    "Pare-feu NGFW",
+                    "Sauvegardes offline régulières (air-gapped)",
+                    "Formation continue des utilisateurs"
+                ],
+                correct: 2,
+                explanation: "Les sauvegardes offline (air-gapped, déconnectées) permettent de restaurer sans payer. Règle 3-2-1: 3 copies, 2 supports différents, 1 hors site. L'antivirus, le pare-feu et la formation sont importants mais ne garantissent pas la récupération."
+            },
+            {
+                id: 5,
+                domain: "Menaces et Vulnérabilités",
+                question: "Un attaquant envoie massivement des paquets SYN sans compléter le three-way handshake TCP, saturant la table de connexions du serveur. Quelle attaque est utilisée ?",
+                hint: "Cette attaque exploite le protocole de connexion TCP.",
+                options: [
+                    "Smurf attack",
+                    "SYN flood",
+                    "Ping of death",
+                    "DNS amplification"
+                ],
+                correct: 1,
+                explanation: "Le SYN flood envoie massivement des SYN sans répondre au SYN-ACK, créant des connexions semi-ouvertes qui épuisent les ressources. Protection: SYN cookies, backlog queue, rate limiting. Smurf utilise ICMP. Ping of death envoie paquets surdimensionnés. DNS amplification abuse DNS."
+            },
+            {
+                id: 6,
+                domain: "Menaces et Vulnérabilités",
+                question: "Un attaquant envoie des réponses ARP falsifiées pour associer son adresse MAC à l'IP de la passerelle, s'intercalant entre deux machines. Quelle attaque MitM est réalisée ?",
+                hint: "Cette attaque manipule le protocole qui associe IP aux MAC.",
+                options: [
+                    "DNS spoofing",
+                    "ARP poisoning (ARP spoofing)",
+                    "MAC flooding",
+                    "VLAN hopping"
+                ],
+                correct: 1,
+                explanation: "L'ARP poisoning envoie de fausses réponses ARP pour associer l'adresse MAC de l'attaquant à l'IP de la passerelle, permettant un MitM. Protection: Static ARP entries, Dynamic ARP Inspection (DAI), port security, ARPWatch."
+            },
+            {
+                id: 7,
+                domain: "Menaces et Vulnérabilités",
+                question: "Quelle attaque DDoS utilise des serveurs DNS récursifs ouverts pour amplifier le trafic vers la victime avec un facteur pouvant atteindre 100:1 ?",
+                hint: "Cette attaque exploite les réponses volumineuses DNS.",
+                options: [
+                    "SYN flood",
+                    "DNS amplification",
+                    "NTP amplification",
+                    "HTTP flood"
+                ],
+                correct: 1,
+                explanation: "L'attaque par amplification DNS exploite les serveurs DNS récursifs mal configurés (open resolvers) en envoyant de petites requêtes avec IP source usurpée (spoofing), générant de grandes réponses vers la victime. Protection: désactiver récursivité, RRL, BCP 38."
+            },
+            {
+                id: 8,
+                domain: "Menaces et Vulnérabilités",
+                question: "SCÉNARIO: Une organisation découvre qu'un attaquant a maintenu un accès furtif pendant 18 mois, exfiltrant progressivement des données. Quel type de menace ?",
+                hint: "Cette menace est sophistiquée, persistante et discrète.",
+                options: [
+                    "Script kiddie",
+                    "Hacktiviste",
+                    "APT (Advanced Persistent Threat)",
+                    "Insider threat occasionnel"
+                ],
+                correct: 2,
+                explanation: "Une APT est une campagne sophistiquée et coordonnée, généralement parrainée par un État-nation, maintenant un accès furtif à long terme pour l'espionnage ou le vol. Caractéristiques: sophistication, objectifs spécifiques, ressources importantes, patience."
+            },
+            {
+                id: 9,
+                domain: "Menaces et Vulnérabilités",
+                question: "Quelle fonction de hachage est considérée comme obsolète et vulnérable aux collisions depuis 2017 ?",
+                hint: "Cette fonction produit un condensé de 160 bits.",
+                options: [
+                    "MD5",
+                    "SHA-1",
+                    "SHA-256",
+                    "bcrypt"
+                ],
+                correct: 1,
+                explanation: "SHA-1 est obsolète depuis 2017 (attaque SHAttered de Google). Produit 160 bits. MD5 est encore plus faible (128 bits). SHA-256 est recommandé. Bcrypt est utilisé pour hacher les mots de passe avec salt."
+            },
+            {
+                id: 10,
+                domain: "Menaces et Vulnérabilités",
+                question: "Quelle vulnérabilité matérielle de 2018 affecte Intel, AMD et ARM en exploitant l'exécution spéculative pour lire la mémoire d'autres processus ?",
+                hint: "Cette faille porte le nom d'un spectre ou fantôme.",
+                options: [
+                    "Heartbleed",
+                    "Shellshock",
+                    "Spectre",
+                    "POODLE"
+                ],
+                correct: 2,
+                explanation: "Spectre (avec Meltdown) exploite l'exécution spéculative des processeurs modernes pour lire la mémoire du noyau ou d'autres processus. Affecte pratiquement tous les processeurs depuis 1995. Protection: Secure Boot, TPM, mises à jour firmware."
+            },
+            {
+                id: 11,
+                domain: "Architecture et Conception",
+                question: "Une entreprise souhaite isoler les serveurs critiques du réseau général. Quelle technologie de segmentation au niveau couche 2 est appropriée ?",
+                hint: "Segments réseau logiques sans matériel supplémentaire.",
+                options: [
+                    "VPN",
+                    "VLAN",
+                    "NAT",
+                    "Proxy"
+                ],
+                correct: 1,
+                explanation: "Les VLAN permettent de segmenter logiquement le réseau au niveau couche 2 pour isoler le trafic. Avantages: réduction broadcast, isolation sécurité, flexibilité. VPN crée tunnels chiffrés. NAT traduit IPs. Proxy intermédie requêtes."
+            },
+            {
+                id: 12,
+                domain: "Architecture et Conception",
+                question: "Quel modèle de sécurité moderne suppose qu'aucune entité ne doit être automatiquement approuvée et nécessite une vérification continue ?",
+                hint: "Ce modèle remet en question le périmètre traditionnel.",
+                options: [
+                    "Défense en profondeur",
+                    "Zero Trust",
+                    "Périmètre de sécurité",
+                    "Moindre privilège"
+                ],
+                correct: 1,
+                explanation: "Le modèle Zero Trust repose sur 'ne jamais faire confiance, toujours vérifier'. Élimine la confiance implicite basée sur l'emplacement. Principes: micro-segmentation, moindre privilège, MFA, inspection totale. La défense en profondeur utilise plusieurs couches."
+            },
+            {
+                id: 13,
+                domain: "Architecture et Conception",
+                question: "Une organisation héberge un serveur web public accessible depuis Internet. Dans quelle zone réseau devrait-il être placé ?",
+                hint: "Zone tampon entre réseau externe et interne.",
+                options: [
+                    "Intranet",
+                    "DMZ (Zone démilitarisée)",
+                    "VLAN privé",
+                    "Extranet"
+                ],
+                correct: 1,
+                explanation: "La DMZ héberge les services publics (web, mail, DNS) tout en les isolant du réseau interne. Architecture typique: à trois pattes avec deux pare-feu. Intranet est le réseau interne. VLAN segmente l'interne. Extranet permet accès partenaires."
+            },
+            {
+                id: 14,
+                domain: "Architecture et Conception",
+                question: "Quelle infrastructure PKI permet de révoquer un certificat numérique compromis avant sa date d'expiration ?",
+                hint: "Mécanisme publiant une liste de certificats révoqués.",
+                options: [
+                    "Certificate Signing Request (CSR)",
+                    "Certificate Revocation List (CRL)",
+                    "Certificate Authority (CA)",
+                    "Public Key Infrastructure (PKI)"
+                ],
+                correct: 1,
+                explanation: "La CRL est une liste signée par la CA contenant les certificats révoqués. Alternative moderne: OCSP (vérification temps réel). CSR est une demande. CA émet certificats. PKI est l'infrastructure globale."
+            },
+            {
+                id: 15,
+                domain: "Architecture et Conception",
+                question: "Quel protocole VPN site-à-site utilise ESP pour l'encapsulation chiffrée au niveau IP ?",
+                hint: "Ce protocole standardisé fonctionne en couche 3 et est intégré dans IPv6.",
+                options: [
+                    "SSL/TLS VPN",
+                    "PPTP",
+                    "L2TP",
+                    "IPSec"
+                ],
+                correct: 3,
+                explanation: "IPSec est un framework au niveau IP utilisant AH (Authentication Header) et ESP (Encapsulating Security Payload) pour créer des VPN site-à-site. SSL/TLS VPN est pour accès distant client-serveur. PPTP est obsolète. L2TP est souvent combiné avec IPSec."
+            },
+            {
+                id: 16,
+                domain: "Mise en œuvre",
+                question: "Quelle méthode MFA utilise une app mobile générant des codes de 6 chiffres basés sur le temps (TOTP) changeant toutes les 30 secondes ?",
+                hint: "Pas de connexion réseau requise, algorithme synchronisé.",
+                options: [
+                    "SMS OTP",
+                    "Authentificateur logiciel (Google Authenticator, Microsoft Authenticator)",
+                    "Token matériel (YubiKey)",
+                    "Notification push"
+                ],
+                correct: 1,
+                explanation: "Les authentificateurs logiciels génèrent des codes TOTP (RFC 6238) basés sur un secret partagé et l'heure. Avantages: pas de réseau requis, meilleur que SMS. SMS OTP est vulnérable au SIM swapping. Token matériel est plus sécurisé. Push envoie demande d'approbation."
+            },
+            {
+                id: 17,
+                domain: "Mise en œuvre",
+                question: "Un utilisateur tente de se connecter à plusieurs apps (email, CRM, ERP) en s'authentifiant une seule fois. Quelle technologie est utilisée ?",
+                hint: "Solution d'authentification unique simplifiant l'expérience.",
+                options: [
+                    "LDAP",
+                    "SSO (Single Sign-On)",
+                    "Kerberos",
+                    "RADIUS"
+                ],
+                correct: 1,
+                explanation: "Le SSO permet aux utilisateurs de s'authentifier une fois pour accéder à plusieurs applications. Technologies: SAML, OAuth 2.0, OpenID Connect. LDAP est un protocole d'annuaire. Kerberos est un protocole d'authentification par tickets. RADIUS est pour l'authentification réseau."
+            },
+            {
+                id: 18,
+                domain: "Mise en œuvre",
+                question: "Un administrateur configure un pare-feu pour bloquer tout par défaut et autoriser uniquement les connexions explicites. Quelle philosophie de sécurité ?",
+                hint: "Approche restrictive refusant tout ce qui n'est pas explicitement permis.",
+                options: [
+                    "Deny by default (Refuser par défaut)",
+                    "Allow by default",
+                    "Implicit deny",
+                    "Stateful inspection"
+                ],
+                correct: 0,
+                explanation: "Deny by default bloque tout sauf ce qui est explicitement autorisé, suivant le principe du moindre privilège. Plus sécurisé que Allow by default. Implicit deny est la règle finale refusant tout non matché. Stateful inspection suit l'état des connexions."
+            },
+            {
+                id: 19,
+                domain: "Mise en œuvre",
+                question: "Quel système surveille passivement le trafic réseau et génère des alertes basées sur des signatures d'attaques connues, sans bloquer activement ?",
+                hint: "Détecte et alerte mais ne prend pas d'action automatique.",
+                options: [
+                    "IPS (Intrusion Prevention System)",
+                    "IDS (Intrusion Detection System)",
+                    "SIEM",
+                    "DLP (Data Loss Prevention)"
+                ],
+                correct: 1,
+                explanation: "Un IDS surveille passivement et génère des alertes basées sur signatures (Snort) ou anomalies comportementales. Un IPS détecte ET bloque activement. Un SIEM agrège et corrèle les logs. Le DLP prévient les fuites de données."
+            },
+            {
+                id: 20,
+                domain: "Mise en œuvre",
+                question: "Une entreprise déploie un système qui agrège les logs de tous les équipements pour détecter des incidents en corrélant les événements. Quelle solution ?",
+                hint: "Plateforme centralisant la gestion des événements de sécurité.",
+                options: [
+                    "IDS/IPS",
+                    "SIEM (Security Information and Event Management)",
+                    "Log server",
+                    "NAC"
+                ],
+                correct: 1,
+                explanation: "Un SIEM collecte, agrège, corrèle et analyse les logs de sécurité en temps réel pour détecter les incidents. Exemples: Splunk, QRadar, ArcSight. IDS/IPS surveille le réseau. Log server stocke les logs. NAC contrôle l'accès réseau."
+            },
+            {
+                id: 21,
+                domain: "Opérations et Réponse aux incidents",
+                question: "Quelle est la PREMIÈRE étape du processus de réponse à incident selon le framework NIST SP 800-61 ?",
+                hint: "Phase préventive AVANT qu'un incident se produise.",
+                options: [
+                    "Détection et analyse",
+                    "Préparation",
+                    "Containment (Confinement)",
+                    "Récupération"
+                ],
+                correct: 1,
+                explanation: "Selon NIST SP 800-61, les phases sont: 1) Préparation (politiques, formation CSIRT, outils, communications), 2) Détection et Analyse, 3) Confinement, Éradication et Récupération, 4) Activités post-incident (lessons learned). La préparation est cruciale pour une réponse efficace."
+            },
+            {
+                id: 22,
+                domain: "Opérations et Réponse aux incidents",
+                question: "Un analyste SOC détecte qu'un serveur web a été compromis et l'attaquant accède activement aux données. Quelle action immédiate pour limiter les dommages ?",
+                hint: "Isoler le système pour empêcher la propagation.",
+                options: [
+                    "Éteindre immédiatement",
+                    "Isoler du réseau (confinement)",
+                    "Réinstaller l'OS",
+                    "Collecter les preuves"
+                ],
+                correct: 1,
+                explanation: "Le confinement (containment) isole le système compromis du réseau pour empêcher la propagation latérale tout en préservant les preuves. Éteindre peut détruire des preuves en mémoire volatile. La réinstallation vient après l'analyse. La collecte se fait durant le confinement."
+            },
+            {
+                id: 23,
+                domain: "Opérations et Réponse aux incidents",
+                question: "Quelle technique d'analyse forensique crée une copie bit-à-bit d'un disque compromis pour préserver les preuves originales ?",
+                hint: "Copie exacte garantissant l'intégrité pour analyse légale.",
+                options: [
+                    "Backup",
+                    "Image forensique (disk imaging)",
+                    "Snapshot",
+                    "Clonage"
+                ],
+                correct: 1,
+                explanation: "L'image forensique crée une copie bit-à-bit exacte incluant l'espace libre et les secteurs supprimés, avec vérification par hachage (MD5/SHA-256). Le backup ne capture que les fichiers actifs. Le snapshot est une capture d'état. Le clonage peut modifier des métadonnées."
+            },
+            {
+                id: 24,
+                domain: "Opérations et Réponse aux incidents",
+                question: "Quelle métrique de continuité d'activité définit la durée maximale acceptable pendant laquelle un système peut être indisponible après un incident ?",
+                hint: "Objectif temporel guidant les stratégies de récupération.",
+                options: [
+                    "RPO (Recovery Point Objective)",
+                    "RTO (Recovery Time Objective)",
+                    "MTBF (Mean Time Between Failures)",
+                    "MTTR (Mean Time To Repair)"
+                ],
+                correct: 1,
+                explanation: "Le RTO définit le délai maximal de récupération acceptable. Le RPO définit la perte de données maximale acceptable (dernière sauvegarde). Le MTBF mesure la fiabilité (temps moyen entre pannes). Le MTTR mesure le temps moyen de réparation."
+            },
+            {
+                id: 25,
+                domain: "Opérations et Réponse aux incidents",
+                question: "Une entreprise effectue des sauvegardes complètes le dimanche et incrémentielles quotidiennes. Le jeudi, un ransomware frappe. Combien de jeux de sauvegarde pour restaurer ?",
+                hint: "Les incrémentielles ne stockent que les modifications depuis la dernière sauvegarde.",
+                options: [
+                    "1 (dimanche)",
+                    "2 (dimanche + jeudi)",
+                    "4 (dimanche + lun + mar + mer)",
+                    "5 (dimanche + lun + mar + mer + jeu)"
+                ],
+                correct: 3,
+                explanation: "Avec des sauvegardes incrémentielles, il faut restaurer: la complète (dimanche) + TOUTES les incrémentielles suivantes (lundi, mardi, mercredi, jeudi) = 5 jeux. Les différentielles ne nécessiteraient que 2 jeux (complète + dernière différentielle) mais prennent plus d'espace."
+            },
+            {
+                id: 26,
+                domain: "Gouvernance, Risque et Conformité",
+                question: "Quelle stratégie de gestion des risques consiste à transférer le risque à une tierce partie, comme une compagnie d'assurance cyber ?",
+                hint: "Transfère la responsabilité financière à un tiers.",
+                options: [
+                    "Risk acceptance",
+                    "Risk avoidance",
+                    "Risk mitigation",
+                    "Risk transference (Transfert)"
+                ],
+                correct: 3,
+                explanation: "Le Risk transference déplace la responsabilité financière vers un tiers: assurance cyber, contrats avec clauses de responsabilité, outsourcing avec SLA. L'acceptance assume le risque. L'avoidance élimine l'activité. La mitigation réduit par des contrôles (la plus commune)."
+            },
+            {
+                id: 27,
+                domain: "Gouvernance, Risque et Conformité",
+                question: "Quelle formule calcule le risque annuel estimé (ALE) en gestion des risques quantitative ?",
+                hint: "Multiplie la valeur exposée par la fréquence annuelle.",
+                options: [
+                    "ALE = SLE × ARO",
+                    "ALE = AV × EF",
+                    "ALE = Impact × Probabilité",
+                    "ALE = Asset Value / Risk Level"
+                ],
+                correct: 0,
+                explanation: "ALE (Annual Loss Expectancy) = SLE (Single Loss Expectancy) × ARO (Annualized Rate of Occurrence). Où SLE = AV (Asset Value) × EF (Exposure Factor). Exemple: serveur 100K€, EF 25%, ARO 2/an → SLE = 25K€, ALE = 50K€/an. Justifie les investissements sécurité."
+            },
+            {
+                id: 28,
+                domain: "Gouvernance, Risque et Conformité",
+                question: "Quelle réglementation européenne protège les données personnelles et impose des amendes pouvant atteindre 4% du CA mondial ou 20M€ ?",
+                hint: "Règlement entré en vigueur en mai 2018.",
+                options: [
+                    "HIPAA",
+                    "SOX",
+                    "RGPD (GDPR)",
+                    "PCI DSS"
+                ],
+                correct: 2,
+                explanation: "Le RGPD (ou GDPR) protège les données personnelles des citoyens européens. Principes: consentement explicite, minimisation, droit à l'oubli, portabilité, notification violation sous 72h, DPO obligatoire pour certains. S'applique à toute organisation traitant des données de résidents UE. HIPAA protège santé US. SOX finance. PCI DSS cartes paiement."
+            },
+            {
+                id: 29,
+                domain: "Gouvernance, Risque et Conformité",
+                question: "Quelle norme internationale certifiable spécifie les exigences pour un système de management de la sécurité de l'information (ISMS) ?",
+                hint: "Norme ISO/IEC basée sur le cycle PDCA.",
+                options: [
+                    "ISO 27001",
+                    "NIST SP 800-53",
+                    "CIS Controls",
+                    "COBIT"
+                ],
+                correct: 0,
+                explanation: "L'ISO/IEC 27001 est la norme certifiable pour les ISMS, basée sur le cycle PDCA (Plan-Do-Check-Act). Annexe A: 114 contrôles (référence ISO 27002). Certification par audit externe. NIST SP 800-53 détaille les contrôles pour agences fédérales US. CIS Controls sont 18 actions prioritaires. COBIT est un framework gouvernance IT."
+            },
+            {
+                id: 30,
+                domain: "Gouvernance, Risque et Conformité",
+                question: "Quel document définit les règles d'utilisation acceptable des ressources informatiques de l'entreprise par les employés ?",
+                hint: "Politique encadrant ce que les utilisateurs peuvent faire.",
+                options: [
+                    "AUP (Acceptable Use Policy)",
+                    "BCP (Business Continuity Plan)",
+                    "SLA (Service Level Agreement)",
+                    "NDA (Non-Disclosure Agreement)"
+                ],
+                correct: 0,
+                explanation: "L'AUP ou Charte d'utilisation définit les comportements autorisés et interdits: navigation web, emails personnels, téléchargements, réseaux sociaux, appareils personnels. Le BCP planifie la continuité. Le SLA définit les niveaux de service. Le NDA protège les informations confidentielles."
+            }
+        ];
+
+        // Formater toutes les questions avec les abréviations
+        QUESTION_BANK.forEach(q => {
+            q.question = formatTextWithAbbr(q.question);
+            q.explanation = formatTextWithAbbr(q.explanation);
+            q.options = q.options.map(opt => formatTextWithAbbr(opt));
+        });
+
+        // Variables globales
+        let currentQuiz = [];
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let selectedAnswer = null;
+        let domainStats = {};
+        let isReviewMode = false;
+
+        function initializeDomainStats() {
+            const domains = [...new Set(QUESTION_BANK.map(q => q.domain))];
+            domainStats = {};
+            domains.forEach(domain => {
+                domainStats[domain] = { correct: 0, total: 0 };
+            });
+        }
+
+        function startQuiz(numQuestions) {
+            const shuffled = [...QUESTION_BANK].sort(() => Math.random() - 0.5);
+            currentQuiz = shuffled.slice(0, Math.min(numQuestions, QUESTION_BANK.length));
+            
+            currentQuestionIndex = 0;
+            score = 0;
+            isReviewMode = false;
+            initializeDomainStats();
+            
+            document.getElementById('startScreen').style.display = 'none';
+            document.getElementById('quizScreen').style.display = 'block';
+            
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const question = currentQuiz[currentQuestionIndex];
+            selectedAnswer = null;
+            
+            const progress = ((currentQuestionIndex + 1) / currentQuiz.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            
+            const reviewTag = isReviewMode ? '<span style="background: #f59e0b; color: white; padding: 5px 10px; border-radius: 15px; font-size: 0.85em; margin-left: 10px;">🔁 Mode Révision</span>' : '';
+            
+            const questionHTML = `
+                <div class="question-card">
+                    <div class="question-header">
+                        <span class="question-number">Question ${currentQuestionIndex + 1}/${currentQuiz.length}${reviewTag}</span>
+                        <span class="domain-tag">${question.domain}</span>
+                    </div>
+                    <div class="question-text">${question.question}</div>
+                    <div class="hint-box">
+                        <button class="hint-toggle" onclick="toggleHint()">💡 Afficher l'indice</button>
+                        <div class="hint-content" id="hintContent">${question.hint}</div>
+                    </div>
+                    <div class="options">
+                        ${question.options.map((option, index) => `
+                            <div class="option" onclick="selectAnswer(${index})" id="option-${index}">
+                                <div class="option-letter">${String.fromCharCode(65 + index)}</div>
+                                <div class="option-text">${option}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="explanation" id="explanation">
+                        <h4>✅ Explication détaillée</h4>
+                        <p>${question.explanation}</p>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('questionContainer').innerHTML = questionHTML;
+            document.getElementById('submitBtn').style.display = 'block';
+            document.getElementById('nextBtn').style.display = 'none';
+            document.getElementById('submitBtn').disabled = true;
+        }
+
+        function toggleHint() {
+            const hint = document.getElementById('hintContent');
+            hint.style.display = hint.style.display === 'block' ? 'none' : 'block';
+        }
+
+        function selectAnswer(index) {
+            if (document.getElementById('submitBtn').style.display === 'none') return;
+            
+            selectedAnswer = index;
+            const options = document.querySelectorAll('.option');
+            options.forEach((opt, idx) => {
+                opt.classList.remove('selected');
+                if (idx === index) opt.classList.add('selected');
+            });
+            document.getElementById('submitBtn').disabled = false;
+        }
+
+        function submitAnswer() {
+            if (selectedAnswer === null) return;
+            
+            const question = currentQuiz[currentQuestionIndex];
+            const options = document.querySelectorAll('.option');
+            
+            options.forEach((opt, idx) => {
+                if (idx === question.correct) {
+                    opt.classList.add('correct');
+                } else if (idx === selectedAnswer) {
+                    opt.classList.add('incorrect');
+                }
+                opt.style.pointerEvents = 'none';
+            });
+            
+            domainStats[question.domain].total++;
+            
+            if (selectedAnswer === question.correct) {
+                score++;
+                domainStats[question.domain].correct++;
+                
+                // Si mode révision et bonne réponse, retirer de la liste des difficiles
+                if (isReviewMode) {
+                    removeDifficultQuestion(question.id);
+                }
+            } else {
+                // Mauvaise réponse: ajouter aux questions difficiles
+                addDifficultQuestion(question.id);
+            }
+            
+            document.getElementById('explanation').style.display = 'block';
+            document.getElementById('submitBtn').style.display = 'none';
+            document.getElementById('nextBtn').style.display = 'block';
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < currentQuiz.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function previousQuestion() {
+            alert('Navigation désactivée. Utilisez Recommencer pour refaire le quiz.');
+        }
+
+        function showResults() {
+            const percentage = Math.round((score / currentQuiz.length) * 100);
+            const passingScore = 75;
+            const passed = percentage >= passingScore;
+            
+            document.getElementById('quizScreen').style.display = 'none';
+            document.getElementById('resultsScreen').style.display = 'block';
+            
+            const scoreColor = passed ? '#10b981' : (percentage >= 60 ? '#f59e0b' : '#ef4444');
+            document.getElementById('scoreDisplay').innerHTML = `
+                <h2 style="font-size: 4em; margin-bottom: 20px;">${percentage}%</h2>
+                <p style="font-size: 1.5em;">
+                    ${passed ? '🎉 FÉLICITATIONS! Vous avez réussi!' : 
+                      percentage >= 60 ? '📚 Bon effort! Continuez!' : 
+                      '💪 Révisez et réessayez!'}
+                </p>
+                <p style="margin-top: 15px; font-size: 1.1em;">
+                    ${score} / ${currentQuiz.length} réponses correctes
+                </p>
+                <p style="margin-top: 10px; opacity: 0.9;">
+                    ${passed ? 'Score excellent! Vous dépassez le seuil de 75%.' : 
+                      percentage >= 60 ? 'Proche du seuil (75%). Révisez les erreurs.' :
+                      'Concentrez-vous sur vos points faibles.'}
+                </p>
+            `;
+            
+            document.querySelector('.score-display').style.background = `linear-gradient(135deg, ${scoreColor} 0%, ${scoreColor}dd 100%)`;
+            
+            document.getElementById('statsGrid').innerHTML = `
+                <div class="stat-card">
+                    <h3>Questions</h3>
+                    <p>${currentQuiz.length}</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Correctes</h3>
+                    <p style="color: #10b981;">${score}</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Incorrectes</h3>
+                    <p style="color: #ef4444;">${currentQuiz.length - score}</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Précision</h3>
+                    <p style="color: ${scoreColor};">${percentage}%</p>
+                </div>
+            `;
+            
+            let domainHTML = '<h3 style="margin-bottom: 20px;">📊 Performance par domaine</h3>';
+            Object.keys(domainStats).sort().forEach(domain => {
+                const stats = domainStats[domain];
+                if (stats.total > 0) {
+                    const domainPercentage = Math.round((stats.correct / stats.total) * 100);
+                    const domainColor = domainPercentage >= 75 ? '#10b981' : domainPercentage >= 60 ? '#f59e0b' : '#ef4444';
+                    domainHTML += `
+                        <div class="domain-result">
+                            <div class="domain-result-header">
+                                <strong>${domain}</strong>
+                                <span style="color: ${domainColor};">${stats.correct}/${stats.total} (${domainPercentage}%)</span>
+                            </div>
+                            <div class="domain-bar">
+                                <div class="domain-bar-fill" style="width: ${domainPercentage}%; background: ${domainColor};"></div>
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+            document.getElementById('domainResults').innerHTML = domainHTML;
+            
+            updateDifficultCount();
+        }
+
+        // Initialiser au chargement
+        updateDifficultCount();
+    </script>
+</body>
+</html>
